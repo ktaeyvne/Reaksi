@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Reaksi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage" aria-label="Pratinjau kamera dengan efek reaksi"></canvas>
+  <canvas id="track" aria-hidden="true"></canvas>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs id="glass-defs"></defs>
+  </svg>
+
+  <!-- Layar pembuka -->
+  <section id="intro" class="intro" aria-labelledby="intro-title">
+    <div class="intro-blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="intro-card glass" style="--r: 32px">
+      <h1 id="intro-title" class="wordmark">Reaksi</h1>
+      <p class="lede">Buat gestur dengan tanganmu, efeknya muncul langsung di kamera. Hati, hujan, konfeti, kembang api, dan laser.</p>
+      <ul class="intro-list" aria-label="Contoh gestur">
+        <li><span aria-hidden="true">👎👎</span> Hujan</li>
+        <li><span aria-hidden="true">🫶</span> Hati</li>
+        <li><span aria-hidden="true">🤟🤟</span> Laser</li>
+      </ul>
+      <div class="intro-actions">
+        <button id="start" class="btn btn-primary" type="button">Mulai kamera</button>
+        <button id="demo" class="btn btn-quiet" type="button">Coba tanpa kamera</button>
+      </div>
+      <p id="intro-error" class="intro-error" role="alert" hidden></p>
+      <p class="fine">Video diproses di perangkatmu dan tidak diunggah.</p>
+    </div>
+  </section>
+
+  <!-- Antarmuka kamera -->
+  <main id="app" hidden>
+    <header class="topbar">
+      <button id="help-open" class="glass icon-btn" data-press type="button" aria-label="Panduan gestur" style="--r: 22px">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+      </button>
+      <div id="status" class="glass pill" role="status" aria-live="polite" style="--r: 20px">
+        <span id="status-emoji" aria-hidden="true"></span><span id="status-text">Menyiapkan…</span>
+      </div>
+      <button id="flip" class="glass icon-btn" data-press type="button" aria-label="Balik kamera" style="--r: 22px">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h11a4 4 0 0 1 4 4"/><path d="M7 5 4 8l3 3"/><path d="M20 16H9a4 4 0 0 1-4-4"/><path d="m17 19 3-3-3-3"/></svg>
+      </button>
+    </header>
+
+    <div id="toast" class="glass toast" role="status" aria-live="polite" hidden style="--r: 18px"></div>
+
+    <div id="rec" class="rec" hidden><i></i><span id="rec-time">0:00</span></div>
+
+    <footer class="bottom">
+      <div class="glass dock" style="--r: 30px">
+        <div id="dock-scroll" class="dock-scroll" role="group" aria-label="Reaksi manual"></div>
+      </div>
+      <div class="controls">
+        <button id="track-toggle" class="glass icon-btn side" data-press type="button" aria-pressed="true"
+                aria-label="Tampilkan garis pelacakan tangan dan wajah" style="--r: 24px">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="2.4"/></svg>
+        </button>
+        <button id="shutter" class="glass shutter" data-press type="button" style="--r: 50%" aria-label="Ambil foto">
+          <span class="shutter-core"></span>
+        </button>
+        <button id="mode" class="glass pill side" data-press type="button" style="--r: 20px" aria-label="Mode: foto. Ketuk untuk ganti ke video.">
+          <span id="mode-text">Foto</span>
+        </button>
+      </div>
+    </footer>
+
+    <div id="countdown" class="countdown" hidden aria-live="assertive"></div>
+
+    <div id="flash" class="flash" aria-hidden="true"></div>
+  </main>
+
+  <!-- Panduan gestur -->
+  <dialog id="help" class="help" aria-labelledby="help-title">
+    <div class="glass help-card" style="--r: 28px">
+      <div class="help-head">
+        <h2 id="help-title">Gestur</h2>
+        <button id="help-close" class="icon-btn plain" type="button" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <ul id="help-list" class="help-list"></ul>
+      <p class="fine">Pencahayaan yang cukup dan tangan terlihat penuh membuat deteksi lebih akurat.</p>
+    </div>
+  </dialog>
+
+  <video id="cam" playsinline muted autoplay hidden></video>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
